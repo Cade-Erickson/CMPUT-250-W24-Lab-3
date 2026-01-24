@@ -44,6 +44,8 @@ public class DVDLogo : MonoBehaviour
     {
         //Move in direction unless we'd go out of bounds, if so bounce with some randomness
 
+        //Turns House Choppy(Limpy)
+        frameCount += 1;
         if (frameCount%120 == 0) {
             speed = Random.Range(0f,10f);
         }
