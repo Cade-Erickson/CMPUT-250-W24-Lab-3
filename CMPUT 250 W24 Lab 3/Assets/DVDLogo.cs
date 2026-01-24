@@ -5,7 +5,11 @@ using UnityEngine;
 public class DVDLogo : MonoBehaviour
 {
     //Speed it moves at
-    public float speed = 3;
+    public float speed = 10;
+
+
+    //Counts frames
+    public int frameCount = 0;
 
     //Bounds of the screen (could get these with camera bounds but we can do this since it's a fixed camera)
     public float X_Max = 5, Y_Max = 4;
@@ -40,6 +44,12 @@ public class DVDLogo : MonoBehaviour
     void Update()
     {
         //Move in direction unless we'd go out of bounds, if so bounce with some randomness
+        frameCount += 1;
+
+        //Turns him choppy
+        if (frameCount%120 == 0) {
+            speed =  Random.Range(0f, 10f);
+        }
 
         Vector3 newPosition = transform.position + direction*Time.deltaTime*speed;
 
